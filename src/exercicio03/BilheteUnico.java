@@ -10,7 +10,9 @@ public class BilheteUnico {
     String tipoTarifa;
     final static double tarifa = 5.50;
 
-
+public void carregar(double valor) {
+    this.saldo += valor;
+}
     public BilheteUnico(String usuario, String tipoTarifa){
        Random rd = new Random();
        this.numero = rd.nextInt(1000,9999);
@@ -18,16 +20,17 @@ public class BilheteUnico {
        this.saldo = 0;
     }
 
-    public void passarNaCatraca() {
+    public boolean passarNaCatraca() {
         double valor = tarifa;
         if (tipoTarifa.equalsIgnoreCase("professor") ||
                 tipoTarifa.equalsIgnoreCase("estudante")){
             valor = tarifa/2;
         }
         if (saldo < valor) {
-            return;
+            return false;
         }
         saldo -= valor;
-
+    return  true;
     }
 }
+
